@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RePlate Storyboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Custom styles for the wireframe look */
+        .wireframe-content {
+            min-height: 70vh;
+            border: 2px dashed #a0aec0; /* Light gray dashed border */
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .placeholder-box {
+            background-color: #e2e8f0; /* Very light gray */
+            border-radius: 4px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            color: #4a5568;
+            border: 1px solid #cbd5e0;
+            padding: 0.5rem;
+            position: relative; /* Allows flow description positioning */
+        }
+        .flow-description {
+            /* Styles for the visible flow comment */
+            font-size: 0.75rem; /* text-xs */
+            padding: 0.25rem 0.5rem; /* p-1 */
+            background-color: #fffbeb; /* bg-yellow-50 */
+            border-left: 4px solid #f59e0b; /* border-l-4 border-yellow-500 */
+            color: #b45309; /* text-yellow-800 */
+            margin-top: 0.25rem;
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+            line-height: 1.3;
+        }
+        .active-nav {
+            background-color: #eef2ff !important;
+            border-color: #4f46e5 !important;
+            color: #4f46e5 !important;
+            font-weight: 700;
+        }
+        #chatbot-overlay {
+            z-index: 100;
+            right: 1.5rem;
+            bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-2">
+            <B>RePlate</B> - Interactive Storyboard & Wireframe
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+            This interactive wireframe includes  visible descriptions  explaining the navigation flow and purpose of every major button/link on each panel.
+        </p>
+
+        <!-- Main Layout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <!-- Sidebar Navigation -->
+            <nav class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg h-min sticky top-4">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Page Flow</h2>
+                <div class="space-y-1">
+                    <p class="text-sm font-semibold text-indigo-600 pt-2">CORE FLOW</p>
+                    <!-- Link to Panel 1: Homepage / Landing Page -->
+                    <a href="#" onclick="renderPage('landing', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 active-nav transition" data-page="landing">
+                        <i data-lucide="home" class="inline w-4 h-4 mr-2"></i> Panel 1: Landing (Home)
+                    </a>
+                    <!-- Link to Panel 2: Food Search and Results -->
+                    <a href="#" onclick="renderPage('findFood', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="findFood">
+                        <i data-lucide="search" class="inline w-4 h-4 mr-2"></i> Panel 2: Find Food (Search)
+                    </a>
+                    <!-- Link to Panel 3: Food Submission Form -->
+                    <a href="#" onclick="renderPage('postFood', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="postFood">
+                        <i data-lucide="upload-cloud" class="inline w-4 h-4 mr-2"></i> Panel 3: Post Food (Form)
+                    </a>
+
+                    <p class="text-sm font-semibold text-indigo-600 pt-4 border-t mt-4">AUTHENTICATION & ADMIN</p>
+                    <!-- Link to Panel 4: User Login -->
+                    <a href="#" onclick="renderPage('login', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="login">
+                        <i data-lucide="log-in" class="inline w-4 h-4 mr-2"></i> Panel 4: Login
+                    </a>
+                    <!-- Link to Panel 5: User Registration -->
+                    <a href="#" onclick="renderPage('signUp', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="signUp">
+                        <i data-lucide="user-plus" class="inline w-4 h-4 mr-2"></i> Panel 5: Sign Up
+                    </a>
+                    <!-- Link to Panel 16: Administrative Tools -->
+                    <a href="#" onclick="renderPage('adminDashboard', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="adminDashboard">
+                        <i data-lucide="layout-dashboard" class="inline w-4 h-4 mr-2"></i> Panel 16: Admin Dashboard
+                    </a>
+
+                    <p class="text-sm font-semibold text-indigo-600 pt-4 border-t mt-4">UTILITY & INFO</p>
+                    <a href="#" onclick="renderPage('about', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="about">
+                        <i data-lucide="info" class="inline w-4 h-4 mr-2"></i> Panel 6: About Us
+                    </a>
+                    <a href="#" onclick="renderPage('howItWorks', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="howItWorks">
+                        <i data-lucide="sliders" class="inline w-4 h-4 mr-2"></i> Panel 7: How It Works
+                    </a>
+                    <a href="#" onclick="renderPage('faq', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="faq">
+                        <i data-lucide="message-square" class="inline w-4 h-4 mr-2"></i> Panel 8: FAQ
+                    </a>
+                    <a href="#" onclick="renderPage('blog', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="blog">
+                        <i data-lucide="book-open" class="inline w-4 h-4 mr-2"></i> Panel 9: Blog
+                    </a>
+                    <a href="#" onclick="renderPage('support', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="support">
+                        <i data-lucide="life-buoy" class="inline w-4 h-4 mr-2"></i> Panel 10: Support Center
+                    </a>
+                    <a href="#" onclick="renderPage('contact', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="contact">
+                        <i data-lucide="mail" class="inline w-4 h-4 mr-2"></i> Panel 11: Contact Us
+                    </a>
+                    <a href="#" onclick="renderPage('terms', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="terms">
+                        <i data-lucide="file-text" class="inline w-4 h-4 mr-2"></i> Panel 12: Terms of Service
+                    </a>
+                    <a href="#" onclick="renderPage('privacy', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="privacy">
+                        <i data-lucide="shield" class="inline w-4 h-4 mr-2"></i> Panel 13: Privacy Policy
+                    </a>
+                    <a href="#" onclick="renderPage('cookies', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="cookies">
+                        <i data-lucide="cookie" class="inline w-4 h-4 mr-2"></i> Panel 14: Cookie Policy
+                    </a>
+                    <!-- This panel demonstrates an error state and does not lead anywhere -->
+                    <a href="#" onclick="renderPage('error404', this)" class="block p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition" data-page="error404">
+                        <i data-lucide="alert-triangle" class="inline w-4 h-4 mr-2"></i> Panel 15: 404 Error Page
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Storyboard Content Area -->
+            <div class="lg:col-span-3 bg-white p-6 rounded-xl shadow-xl wireframe-content" id="main-content-area">
+                <!-- Content will be injected here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- AI Chatbot Overlay (Pop-up in Landing) -->
+        <div id="chatbot-overlay" class="fixed w-72 h-96 bg-white rounded-xl shadow-2xl p-4 flex flex-col hidden">
+            <div class="flex justify-between items-center border-b pb-2 mb-3">
+                <span class="text-base font-bold text-indigo-700 flex items-center">
+                    <i data-lucide="bot" class="w-5 h-5 mr-2"></i> AI Assistant
+                </span>
+                <button onclick="document.getElementById('chatbot-overlay').classList.add('hidden')" class="text-gray-500 hover:text-gray-700 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="flow-description mb-3 border-none !border-l-0 !bg-yellow-50 !text-yellow-800">
+                This AI widget is non-navigational and designed for quick help/FAQs directly on the landing page. It is hidden on all other pages.
+            </p>
+            <div class="flex-grow overflow-y-auto space-y-2 mb-3">
+                <div class="placeholder-box text-left h-auto p-2 bg-indigo-50 border-indigo-200">
+                    Hello! How can I help you?
+                </div>
+            </div>
+            <div class="placeholder-box h-10 w-full">
+                Input Field & Send Button
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Data structure defining each page's title and content template key
+        const pageDefinitions = {
+            landing: { title: "Panel 1: Homepage (Initial View)", template: 'landing', showChatbot: true },
+            findFood: { title: "Panel 2: Find Food (Search & Results)", template: 'search' },
+            postFood: { title: "Panel 3: Post Food (Submission Flow)", template: 'form' },
+            login: { title: "Panel 4: User Login", template: 'auth' },
+            signUp: { title: "Panel 5: User Sign Up", template: 'auth' },
+            about: { title: "Panel 6: About Us", template: 'info' },
+            howItWorks: { title: "Panel 7: How It Works (Steps)", template: 'info' },
+            faq: { title: "Panel 8: FAQ (Accordion Style)", template: 'info' },
+            blog: { title: "Panel 9: Blog (Article List)", template: 'info' },
+            support: { title: "Panel 10: Support Center", template: 'info' },
+            contact: { title: "Panel 11: Contact Us (Form)", template: 'form' },
+            terms: { title: "Panel 12: Terms of Service", template: 'legal' },
+            privacy: { title: "Panel 13: Privacy Policy", template: 'legal' },
+            cookies: { title: "Panel 14: Cookie Policy", template: 'legal' },
+            error404: { title: "Panel 15: 404 Page Not Found", template: 'error' },
+            adminDashboard: { title: "Panel 16: Admin Dashboard (Management)", template: 'admin' }
+        };
+
+
+        // 1. Landing Page Layout (Complex, unique)
+        const landingTemplate = `
+            <div class="flex flex-col md:flex-row gap-6 mb-8">
+                <div class="md:w-3/5">
+                    <div class="placeholder-box h-12 mb-3 text-xl font-semibold text-gray-700 bg-indigo-100 border-indigo-300">
+                        H1: Share Food, Not Waste.
+                    </div>
+                    <div class="placeholder-box h-24 mb-6">
+                        Sub-Text: Connect with neighbors to share excess food safely and easily.
+                    </div>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <div class="flex-1">
+                            <!-- CTA 1: Takes user to Find Food (Search) page -->
+                            <div class="placeholder-box h-16 bg-green-500 text-white font-bold">
+                                [CTA 1] Find Food Now!
+                            </div>
+                            <p class="flow-description">
+                                 FLOW:  This primary CTA takes the user directly to the  Find Food (Search) page (Panel 2) .
+                            </p>
+                        </div>
+                        <div class="flex-1">
+                            <!-- CTA 2: Takes user to Post Food (Form) page -->
+                            <div class="placeholder-box h-16 bg-indigo-600 text-white font-bold">
+                                [CTA 2] Post Your Food
+                            </div>
+                            <p class="flow-description">
+                                 FLOW:  This secondary CTA takes the user directly to the  Post Food (Form) page (Panel 3) .
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/5">
+                    <div class="placeholder-box h-48 bg-yellow-100 border-yellow-300">
+                        Large Hero Image/Map Showing Local Listings
+                    </div>
+                </div>
+            </div>
+            <h3 class="text-xl font-bold mb-4 text-gray-700 border-b pb-2">How It Works Sneak Peek</h3>
+            <p class="flow-description mb-4">
+                 FLOW:  Clicking any element in this section (Locate Food, Request Share, Enjoy) will navigate the user to the full  How It Works page (Panel 7)  for a detailed explanation.
+            </p>
+            <!-- Links in this sneak peek section navigate to the How It Works page -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="placeholder-box flex-col h-32 bg-gray-100"><i data-lucide="map-pin" class="w-6 h-6 mb-2"></i> Locate Food</div>
+                <div class="placeholder-box flex-col h-32 bg-gray-100"><i data-lucide="hand-heart" class="w-6 h-6 mb-2"></i> Request Share</div>
+                <div class="placeholder-box flex-col h-32 bg-gray-100"><i data-lucide="smile" class="w-6 h-6 mb-2"></i> Enjoy!</div>
+            </div>
+        `;
+
+        // 2. Search/Find Food Layout
+        const searchTemplate = `
+            <h3 class="text-xl font-bold mb-4 text-gray-700 border-b pb-2">Search Filters & Map View</h3>
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/3 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 class="text-lg font-bold mb-3 text-gray-700">Filter Controls</h4>
+                    <div class="placeholder-box h-10 mb-3 bg-white">Location Search Input</div>
+                    <div class="placeholder-box h-8 mb-2">Type Filter (Dropdown)</div>
+                    <div class="placeholder-box h-8 mb-2">Dietary Filter (Checkboxes)</div>
+                    <div class="placeholder-box h-8 mb-2">Distance Slider</div>
+                    <!-- Button to apply the filters and update the map/results -->
+                    <div class="mt-4">
+                        <div class="placeholder-box h-10 bg-indigo-600 text-white">Apply Filters Button</div>
+                        <p class="flow-description">
+                             FLOW:  This button  does not change pages . It executes the search query and refreshes the listings below (the "Results" area).
+                        </p>
+                    </div>
+                </div>
+                <!-- Results/Map -->
+                <div class="lg:w-2/3">
+                    <div class="placeholder-box h-64 mb-6 bg-green-50">
+                        Interactive Map Placeholder (Showing food pins)
+                    </div>
+                    <h4 class="text-lg font-bold mb-3 text-gray-700 border-b pb-1">Listing Results</h4>
+                    <p class="flow-description mb-4">
+                         FLOW:  Clicking any of these Food Cards leads to a  Food Item Detail Page  (a separate view/modal, not mapped), where the user can reserve or message the poster.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="placeholder-box h-24 bg-white border-gray-300">Food Card 1 (Title, Distance, Time)</div>
+                        <div class="placeholder-box h-24 bg-white border-gray-300">Food Card 2 (Title, Distance, Time)</div>
+                        <div class="placeholder-box h-24 bg-white border-gray-300">Food Card 3 (Title, Distance, Time)</div>
+                        <div class="placeholder-box h-24 bg-white border-gray-300">Food Card 4 (Title, Distance, Time)</div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // 3. Form/Auth Layout (Used for Post Food, Login, Sign Up, Contact)
+        const formTemplate = (pageKey) => {
+            let formTitle, formFields, formCta, formFlow;
+
+            if (pageKey === 'postFood') {
+                formTitle = "Post Your Food (Multi-Step Form)";
+                formFields = `
+                    <div class="placeholder-box h-10 bg-white">Step 1: Food Type & Quantity</div>
+                    <div class="placeholder-box h-10 bg-white">Step 2: Location & Pickup Instructions</div>
+                    <div class="placeholder-box h-32 bg-white">Step 3: Photo Upload & Description</div>
+                `;
+                formCta = `<div class="placeholder-box h-12 bg-green-600 text-white font-bold">Review & Post Food</div>`;
+                formFlow = ` FLOW:  This button finalizes the submission. It would typically take the user to a  "Confirmation Page"  or the  "User Profile / My Listings"  page (not mapped).`;
+            } else if (pageKey === 'login') {
+                formTitle = "User Login";
+                formFields = `
+                    <div class="placeholder-box h-10 bg-white">Email Input</div>
+                    <div class="placeholder-box h-10 bg-white">Password Input</div>
+                    <div class="text-sm text-right text-indigo-500 mt-2">Forgot Password? (Non-mapped page)</div>
+                `;
+                formCta = `<div class="placeholder-box h-12 bg-indigo-600 text-white font-bold">Login</div>`;
+                formFlow = ` FLOW:  Successful login redirects the user to the  Landing (Panel 1)  or the  User Profile Page  (not mapped). Unsuccessful login displays an inline error.`;
+            } else if (pageKey === 'signUp') {
+                formTitle = "Create Account";
+                formFields = `
+                    <div class="placeholder-box h-10 bg-white">Full Name Input</div>
+                    <div class="placeholder-box h-10 bg-white">Email Input</div>
+                    <div class="placeholder-box h-10 bg-white">Password Input (with confirm)</div>
+                `;
+                formCta = `<div class="placeholder-box h-12 bg-indigo-600 text-white font-bold">Sign Up</div>`;
+                formFlow = ` FLOW:  Successful sign up redirects the user to the  Landing (Panel 1) , authenticated. The user is now logged in.`;
+            } else if (pageKey === 'contact') {
+                formTitle = "Send Us a Message";
+                formFields = `
+                    <div class="placeholder-box h-10 bg-white">Name Input</div>
+                    <div class="placeholder-box h-10 bg-white">Email Input</div>
+                    <div class="placeholder-box h-32 bg-white">Message Textarea</div>
+                `;
+                formCta = `<div class="placeholder-box h-12 bg-indigo-600 text-white font-bold">Send Message</div>`;
+                formFlow = ` FLOW:  This button submits the form. It displays a  Success Message/Confirmation  (non-mapped), and the user remains on this page.`;
+            }
+
+            return `
+                <div class="max-w-md mx-auto p-8 bg-gray-50 rounded-lg border border-gray-200 shadow-md">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800 text-center">${formTitle}</h3>
+                    <div class="space-y-4">
+                        ${formFields}
+                        ${formCta}
+                        <p class="flow-description">${formFlow}</p>
+                    </div>
+                    <!-- Social Login placeholder, used for Login and Sign Up pages -->
+                    ${(pageKey === 'login' || pageKey === 'signUp') ? 
+                        `<div class="text-center mt-6 pt-4 border-t border-gray-200">
+                            <div class="placeholder-box h-10 bg-red-100 text-red-700">Sign in with Google Placeholder</div>
+                        </div>` : ''}
+                </div>
+            `;
+        };
+
+
+        // 4. Information/Utility Layout (Used for About, FAQ, Blog, How It Works, Support)
+        const infoTemplate = (pageKey) => {
+            const content = {
+                about: {
+                    heading: "Our Mission: Ending Food Waste Together",
+                    body: `<p class="placeholder-box h-24 mb-4">Detailed story about the founders and the problem being solved.</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="placeholder-box h-20 bg-gray-100">Team Photo/Quote Block</div>
+                                <div class="placeholder-box h-20 bg-gray-100">Impact Stats Block</div>
+                            </div>`
+                },
+                howItWorks: {
+                    heading: "How Our Food Sharing Platform Works (3 Simple Steps)",
+                    body: `<div class="space-y-4">
+                            <div class="placeholder-box h-20 bg-indigo-50 border-indigo-200 text-left p-4">Step 1: User Posts Available Food (Image, Description, Location)</div>
+                            <div class="placeholder-box h-20 bg-indigo-50 border-indigo-200 text-left p-4">Step 2: Neighbor Finds & Requests Food Item</div>
+                            <div class="placeholder-box h-20 bg-indigo-50 border-indigo-200 text-left p-4">Step 3: Coordinated Pickup & Safe Exchange</div>
+                            </div>`
+                },
+                faq: {
+                    heading: "Frequently Asked Questions",
+                    body: `<div class="space-y-3">
+                            <div class="placeholder-box h-12 bg-gray-100 text-left p-3">Q: Is it safe? A: Yes, detailed safety protocols... (Accordion Item)</div>
+                            <div class="placeholder-box h-12 bg-gray-100 text-left p-3">Q: How do I post food? A: See our step-by-step guide... (Accordion Item)</div>
+                            <p class="flow-description">
+                                 FLOW:  Clicking on an FAQ question  does not change pages . It toggles the visibility of the answer below it (accordion style).
+                            </p>
+                            </div>`
+                },
+                blog: {
+                    heading: "Our Latest Articles & News",
+                    body: `<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="placeholder-box flex-col h-40 bg-white border-gray-300">Blog Post Card 1 (Image, Title, Date)</div>
+                            <div class="placeholder-box flex-col h-40 bg-white border-gray-300">Blog Post Card 2 (Image, Title, Date)</div>
+                            <div class="placeholder-box flex-col h-40 bg-white border-gray-300">Blog Post Card 3 (Image, Title, Date)</div>
+                            </div>
+                            <div class="mt-6">
+                                <div class="placeholder-box h-10 bg-gray-100">View All Posts Button & Pagination</div>
+                                <p class="flow-description">
+                                     FLOW:  Clicking a Blog Post Card takes the user to a  Blog Post Detail Page  (not mapped). "View All Posts" would trigger pagination or load more posts on this same page.
+                                </p>
+                            </div>`
+                },
+                support: {
+                    heading: "Support Center",
+                    body: `<p class="placeholder-box h-16 mb-6">Need help? Browse our knowledge base or contact us directly.</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="placeholder-box h-24 bg-green-50 border-green-200">Knowledge Base Link</div>
+                                <div class="placeholder-box h-24 bg-red-50 border-red-200">Report an Issue Link</div>
+                            </div>
+                            <p class="flow-description mt-4">
+                                 FLOW:  "Knowledge Base" links to  FAQ (Panel 8) . "Report an Issue" links to  Contact Us (Panel 11) .
+                            </p>`
+                }
+            };
+
+            const data = content[pageKey];
+
+            return `
+                <div class="max-w-4xl mx-auto py-4">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">${data.heading}</h2>
+                    ${data.body}
+                </div>
+            `;
+        };
+
+        // 5. Legal/Policy Layout (Used for Terms, Privacy, Cookies)
+        const legalTemplate = (pageKey) => {
+            const heading = {
+                terms: "Terms of Service Agreement",
+                privacy: "Privacy Policy",
+                cookies: "Cookie Policy"
+            }[pageKey];
+
+            return `
+                <div class="max-w-4xl mx-auto py-4">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">${heading}</h2>
+                    <div class="placeholder-box h-96 bg-gray-50 border-gray-200 overflow-y-scroll text-left p-4">
+                        <p class="font-semibold mb-2">Section 1: Acceptance of Terms</p>
+                        <p class="mb-4 text-xs">A long paragraph of legal boilerplate text to establish a dense reading experience. This section outlines user responsibilities and platform liability limitations.</p>
+                        <p class="font-semibold mb-2">Section 2: Data Usage and Protection</p>
+                        <p class="mb-4 text-xs">Another long paragraph outlining how user data is collected, stored, and shared with third parties, emphasizing security measures and compliance. This section is particularly important for the Privacy Policy.</p>
+                        <p class="flow-description border-none !bg-white !text-gray-700">
+                             FLOW:  This is a static document page. All links within the text (e.g., links to external laws or definitions) open in a new tab.
+                        </p>
+                        <p class="font-semibold mb-2">Section 3: Governing Law and Disputes</p>
+                        <p class="text-xs">Final section detailing the jurisdiction and mandatory arbitration clauses. (Scroll down to see the end!)</p>
+                        <br><br><br><br><br><br><br><br><br>
+                        <p class="text-center font-bold">End of Document</p>
+                    </div>
+                </div>
+            `;
+        };
+
+        // 6. 404 Error Layout
+        const errorTemplate = `
+            <div class="flex flex-col items-center justify-center h-full text-center">
+                <i data-lucide="frown" class="w-16 h-16 text-red-500 mb-4"></i>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-2">404</h2>
+                <h3 class="text-2xl font-bold text-gray-700 mb-4">Page Not Found</h3>
+                <p class="text-lg text-gray-600 mb-6">
+                    Oops! It looks like this food item or page has gone missing.
+                </p>
+                <div class="mb-2">
+                    <!-- CTA to return to the homepage for recovery -->
+                    <div class="placeholder-box h-12 w-48 bg-indigo-600 text-white font-bold">
+                        Return to Homepage
+                    </div>
+                    <p class="flow-description w-48 mx-auto">
+                         FLOW:  This button is the only action and navigates to the  Landing (Panel 1) .
+                    </p>
+                </div>
+            </div>
+        `;
+        
+        // 7. Admin Dashboard Layout (New for CRUD operations)
+        const adminTemplate = `
+            <h3 class="text-xl font-bold mb-4 text-gray-700 border-b pb-2">Panel 16: Admin Dashboard - Management & Oversight</h3>
+            <p class="flow-description mb-6">
+                DESCRIPTION: This entire page is only accessible to administrators  after login. It is the central hub for platform maintenance and moderation.
+            </p>
+            <div class="space-y-6">
+                <!-- Overview Statistics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="placeholder-box flex-col h-24 bg-red-100 border-red-300">Total Users: 4,521 (Quick access to user list)</div>
+                    <div class="placeholder-box flex-col h-24 bg-green-100 border-green-300">Active Listings: 89 (Quick access to listings)</div>
+                    <div class="placeholder-box flex-col h-24 bg-yellow-100 border-yellow-300">Reported Issues: 12 (Quick access to support tickets)</div>
+                </div>
+
+                <!-- User Management Section -->
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 class="text-lg font-bold mb-3 text-gray-700">User Management (View, Suspend, Edit Roles)</h4>
+                    <div class="placeholder-box h-10 mb-2 bg-white">Search User Input & Filter</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="placeholder-box h-16 bg-white border-gray-300">User Row 1 (Suspend/Delete CTA)</div>
+                        <div class="placeholder-box h-16 bg-white border-gray-300">User Row 2 (Suspend/Delete CTA)</div>
+                    </div>
+                    <p class="flow-description mt-3">
+                         ADMIN ACTION:  Clicking "Suspend/Delete" triggers an  inline confirmation modal  (non-mapped) and executes the account action without changing pages.
+                    </p>
+                </div>
+
+                <!-- Listing Moderation Section -->
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 class="text-lg font-bold mb-3 text-gray-700">Listing Moderation (Review, Approve, Reject)</h4>
+                    <div class="placeholder-box h-10 mb-2 bg-white">Listing Filter (Pending/Active/Expired)</div>
+                    <div class="placeholder-box h-16 bg-white border-gray-300">Listing Row 1 (Approve/Reject CTA)</div>
+                    <div class="placeholder-box h-16 bg-white border-gray-300">Listing Row 2 (Approve/Reject CTA)</div>
+                    <p class="flow-description mt-3">
+                         ADMIN ACTION:  "Approve/Reject" updates the status of the listing in the database immediately, refreshing the table. This is a crucial, non-navigational action.
+                    </p>
+                </div>
+            </div>
+        `;
+
+
+        // --- Core Rendering Function ---
+
+        function renderPage(pageKey, element = null) {
+            const mainContentArea = document.getElementById('main-content-area');
+            const def = pageDefinitions[pageKey];
+
+            // 1. Update Title & Header
+            mainContentArea.innerHTML = `
+                <div class="flex justify-between items-center border-b pb-4 mb-12 relative">
+                    <h2 class="text-2xl font-bold text-indigo-700">${def.title}</h2>
+                    <span class="text-sm font-medium text-gray-500">Layout: ${def.template.charAt(0).toUpperCase() + def.template.slice(1)}</span>
+                </div>
+                <!-- Universal Header Placeholder -->
+                <div class="placeholder-box h-16 w-full mb-10 relative">
+                    [A] Primary Navigation (Logo, Links: Find Food, Post Food, Login/Profile)
+                    <div class="absolute top-[calc(100%+10px)] left-0 flow-description w-full">
+                         Primary Nav Bar Flow:  The Logo links to  Landing (Panel 1) . "Find Food" links to  Panel 2 . "Post Food" links to  Panel 3 . "Login/Profile" links to  Panel 4 (Login)  if signed out, or a  User Profile Page  (not mapped) if signed in.
+                    </div>
+                    <br><br>
+                </div>
+                <br>
+                <div id="page-template-content"></div>
+            `;
+
+            const pageTemplateContent = document.getElementById('page-template-content');
+
+            // 2. Inject Template Content
+            if (def.template === 'landing') {
+                pageTemplateContent.innerHTML = landingTemplate;
+            } else if (def.template === 'search') {
+                pageTemplateContent.innerHTML = searchTemplate;
+            } else if (def.template === 'form' || def.template === 'auth') {
+                pageTemplateContent.innerHTML = formTemplate(pageKey);
+            } else if (def.template === 'info') {
+                pageTemplateContent.innerHTML = infoTemplate(pageKey);
+            } else if (def.template === 'legal') {
+                pageTemplateContent.innerHTML = legalTemplate(pageKey);
+            } else if (def.template === 'error') {
+                // Error template takes full height and needs special handling
+                mainContentArea.querySelector('.border-b').classList.add('hidden'); // Hide breadcrumb/title for 404
+                mainContentArea.querySelector('.placeholder-box').classList.add('hidden'); // Hide universal header
+                pageTemplateContent.innerHTML = errorTemplate;
+            } else if (def.template === 'admin') {
+                pageTemplateContent.innerHTML = adminTemplate; // New Admin Dashboard template
+            }
+
+            // 3. Update Navigation Status
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active-nav');
+            });
+            if (element) {
+                element.classList.add('active-nav');
+            } else {
+                // If called by default, find the nav element
+                const defaultLink = document.querySelector(`a[data-page="${pageKey}"]`);
+                if (defaultLink) defaultLink.classList.add('active-nav');
+            }
+
+            // 4. Handle Chatbot Overlay Visibility
+            const chatbotOverlay = document.getElementById('chatbot-overlay');
+            if (def.showChatbot) {
+                // Shows the chatbot pop-up on the Landing page only
+                chatbotOverlay.classList.remove('hidden');
+            } else {
+                // Hides the chatbot pop-up on all other pages
+                chatbotOverlay.classList.add('hidden');
+            }
+
+            // Re-render Lucide icons for the new content
+            lucide.createIcons();
+
+            return false; 
+        }
+
+        window.onload = () => {
+            // Renders the default page (Landing) on load
+            renderPage('landing');
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
